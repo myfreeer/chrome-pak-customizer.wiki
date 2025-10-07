@@ -37,3 +37,26 @@ struct PakEntry {
 PakHeaderV4 header @ 0x00;
 PakEntry entries[header.resource_count] @ sizeof(header);
 ```
+
+## MS Edge Private v5
+
+```c
+struct PakHeaderV5Edge {
+    u32 version;
+    u8 encoding;
+    u8 _padding[3];
+    u32 resource_count;
+    u32 alias_count;
+};
+struct PakEntryEdge {
+    u32 resource_id;
+    u32 offset;
+};
+struct PakAliasEdge {
+    u32 resource_id;
+    u32 entry_index;
+};
+PakHeaderV5Edge header @ 0x00;
+PakEntryEdge entries[header.resource_count] @ sizeof(header);
+PakAliasEdge aliases[header.alias_count] @ sizeof(header) + sizeof(entries);
+```
